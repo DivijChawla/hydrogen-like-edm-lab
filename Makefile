@@ -4,9 +4,9 @@ PY=python3
 OUT_DIR=outputs
 FIG_DIR=paper/figs
 
-.PHONY: all figures validations scans paper-check view pages view-pages
+.PHONY: all figures validations scans paper-check pdf-report view pages view-pages
 
-all: figures validations scans paper-check
+all: figures validations scans paper-check pdf-report
 
 figures:
 	mkdir -p $(OUT_DIR)
@@ -24,11 +24,15 @@ paper-check:
 	test -f paper/report.md
 	@echo "paper/report.md present"
 
+pdf-report:
+	$(PYTHONPATH_ENV) $(MPL_ENV) $(PY) scripts/build_pdf_report.py --project-root . --output paper/report.pdf
+
 view: all
 	open paper/figs/stark_validation.png
 	open paper/figs/pt_convergence.png
 	open paper/figs/scaling_z_and_coupling.png
 	open paper/report.md
+	open paper/report.pdf
 
 pages: all
 	$(PYTHONPATH_ENV) $(MPL_ENV) $(PY) scripts/build_pages.py --project-root . --docs-dir docs

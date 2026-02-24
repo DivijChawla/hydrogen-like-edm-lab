@@ -1,99 +1,80 @@
-# Hydrogen-like EDM Lab
+# Project 1: Hydrogen EDM Pipeline
 
-End-to-end mini-theory pipeline for hydrogen-like atoms:
+Research-grade portfolio artifact for the INTURN 26-2 application.
+This repository demonstrates self-learned quantum mechanics practice through matrix elements, perturbation theory, benchmark validation, and reproducible scientific reporting.
+It targets EDM/CPV relevance by connecting standard Stark physics to CP/T-odd parity mixing in hydrogen-like systems.
 
-1. Stark-effect validation in a truncated non-relativistic `|n l m>` basis.
-2. Toy CP/T-odd parity-mixing operator and induced atomic EDM proxy.
-3. Reproducible figures, tests, notebooks, and mini-paper.
+## Why This Matters for EDM / CPV
+
+Atomic EDM searches are precision tests of CP/T violation beyond the Standard Model.
+A credible EDM workflow must show three things: known-physics reproduction, controlled extension to odd operators, and reproducible convergence behavior.
+This project is a compact version of that workflow.
+
+## Key Result (Quick Look)
+
+![Key results: Stark benchmark and extracted polarizability](paper/figs/stark_validation.png)
+
+## Reproduce Everything
+
+```bash
+make PY=./.venv/bin/python all
+```
+
+One command regenerates figures and benchmark artifacts in `/outputs` and `/paper/figs`.
+
+## Validation Checks
+
+- Selection rules for `z = r cos(theta)` verified numerically: `Δl = ±1`, `Δm = 0` (0 violations).
+- `n=2` Stark splitting reproduces degenerate first-order pattern with tiny numerical error.
+- Ground-state polarizability check reported as:
+  bound-state discrete sum (from truncated basis) versus exact `α(1s)=9/2` including continuum.
+
+## What’s Next
+
+- Finite-size nucleus modeling with explicit sensitivity scans.
+- Dirac basis (`|n κ m⟩`) for relativistic matrix elements.
+- Improved CP/T-odd operator realism (beyond current toy odd interaction).
+- Extension path from hydrogenic atom to molecules and effective-field interpretation.
+
+## Packaging and Non-Negotiables
+
+- License: MIT (`LICENSE`).
+- One-click runnable pipeline: `make all`.
+- Short PDF report: `/paper/report.pdf`.
+- Source report: `/paper/report.md`.
+- Pinned release tag: `v0.1.0`.
 
 ## Install
+
+### Editable install
 
 ```bash
 python3 -m pip install -e '.[dev]'
 ```
 
-If `pytest` is unavailable in your environment, you can still run deterministic validations via `make validations`.
-
-## Quickstart
+### Requirements files
 
 ```bash
-make all
+python3 -m pip install -r requirements.txt
+python3 -m pip install -r requirements-dev.txt
 ```
 
-This regenerates:
-
-- `paper/figs/*.png`
-- `outputs/validation.json`
-- `outputs/pt_basis_scan.csv`
-
-## CLI
-
-Run with `PYTHONPATH=hydrogen_edm` in-place, or install first.
+## CLI Examples
 
 ```bash
 PYTHONPATH=hydrogen_edm python3 -m hydrogen_edm.cli basis --n-max 6
 PYTHONPATH=hydrogen_edm python3 -m hydrogen_edm.cli stark --n-max 14 --e-field 1e-4
 PYTHONPATH=hydrogen_edm python3 -m hydrogen_edm.cli pt-edm --n-max 12 --g-pt 5e-4 --sigma 0.35
 PYTHONPATH=hydrogen_edm python3 -m hydrogen_edm levels --n-max 8 --e-field 1e-4 --g-pt 5e-4
-PYTHONPATH=hydrogen_edm python3 -m hydrogen_edm.cli make-figures --output-dir paper/figs
 ```
 
-## Publish + Showcase
+## Repository Structure
 
-### 1) Build reviewer-facing static site locally
-
-```bash
-make PY=./.venv/bin/python pages
-```
-
-This generates a deployable site at:
-
-- `docs/index.html`
-- `docs/figs/*.png`
-
-### 2) Push to GitHub
-
-```bash
-git add .
-git commit -m "Add reproducible hydrogen-like EDM pipeline + docs site"
-git branch -M main
-git remote add origin <your-repo-url>
-git push -u origin main
-```
-
-### 3) Enable GitHub Pages
-
-- Repository Settings -> Pages -> Source: `GitHub Actions`.
-- The workflow `.github/workflows/pages.yml` deploys `docs/` automatically on push.
-
-### 4) What to share with reviewers
-
-- GitHub repo URL (full code + tests + report)
-- GitHub Pages URL (clean high-level explanation with figures)
-- A short note with limitations: toy CP/T-odd operator, non-relativistic one-electron model
-
-## Troubleshooting
-
-- If `zsh` reports `no matches found: .[dev]`, quote extras: `'.[dev]'`.
-- If your shell aliases `python3` to a global interpreter, use explicit venv python:
-  `make PY=./.venv/bin/python all`
-
-## Physics model summary
-
-- `H0`: hydrogenic non-relativistic energies `E_n = -Z^2/(2 n^2)` (atomic units).
-- `H_Stark = -E z` with `z = r cos(theta)`.
-- Toy CP/T-odd interaction:
-  `H_PT = g_PT * rho_sigma(r) * z`, with
-  `rho_sigma(r) = exp[-(r/sigma)^2] / (pi^(3/2) sigma^3)`.
-
-This toy odd operator is pedagogical and not a full EFT operator basis.
-
-## Structure
-
-- `hydrogen_edm/hydrogen_edm/`: package source
-- `tests/`: benchmark tests
-- `notebooks/`: runnable demos
-- `paper/report.md`: mini-paper
-- `paper/figs/`: generated figures
-- `docs/`: static showcase site for GitHub Pages
-- `.github/workflows/`: CI + Pages deployment
+- `/hydrogen_edm/hydrogen_edm/`: package source
+- `/tests/`: benchmark tests
+- `/outputs/`: generated numeric artifacts
+- `/paper/report.md`: detailed mini-report
+- `/paper/report.pdf`: short PDF report
+- `/paper/figs/`: generated figures
+- `/docs/`: static GitHub Pages site
+- `/.github/workflows/`: CI + Pages deployment
