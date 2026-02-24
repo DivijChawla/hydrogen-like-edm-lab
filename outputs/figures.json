@@ -1,0 +1,20 @@
+{
+  "figures": {
+    "pt_convergence": {
+      "figure": "paper/figs/pt_convergence.png",
+      "final_d_diag": "4.200718e-06",
+      "final_d_pert": "4.200718e-06"
+    },
+    "scaling": {
+      "d_z1": "4.200718e-06",
+      "d_z8": "6.637628e-07",
+      "figure": "paper/figs/scaling_z_and_coupling.png"
+    },
+    "stark_validation": {
+      "alpha_exact": 4.5,
+      "alpha_fit": 3.6513669871172585,
+      "alpha_sum": 3.6482423150891483,
+      "figure": "paper/figs/stark_validation.png"
+    }
+  }
+}

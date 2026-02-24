@@ -1,0 +1,19 @@
+{
+  "selection_rule_violations": 0,
+  "alpha_1s_discrete": 3.6482423150891483,
+  "alpha_1s_exact": 4.5,
+  "alpha_missing_continuum": 0.8517576849108517,
+  "n2_stark_numeric": [
+    -0.00029999259511465093,
+    0.0,
+    0.0,
+    0.0003000073932292041
+  ],
+  "n2_stark_expected": [
+    -0.00030000000000000003,
+    0.0,
+    0.0,
+    0.00030000000000000003
+  ],
+  "n2_stark_max_abs_error": 7.404885349099506e-09
+}
