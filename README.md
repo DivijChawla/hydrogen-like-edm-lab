@@ -6,7 +6,7 @@ It targets EDM/CPV relevance by connecting standard Stark physics to CP/T-odd pa
 
 ## Goal and Audience
 
-- Goal: an \"I can already do this work\" artifact for INTURN 26-2, showing QM competence, perturbative matrix-element workflow, validation discipline, and scientific writing.
+- Goal: an "I can already do this work" artifact for INTURN 26-2, showing QM competence, perturbative matrix-element workflow, validation discipline, and scientific writing.
 - Primary audience: INT postdocs/faculty mentors who skim quickly.
 
 ## 30-Second Read
