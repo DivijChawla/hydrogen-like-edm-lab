@@ -4,6 +4,17 @@ Research-grade portfolio artifact for the INTURN 26-2 application.
 This repository demonstrates self-learned quantum mechanics practice through matrix elements, perturbation theory, benchmark validation, and reproducible scientific reporting.
 It targets EDM/CPV relevance by connecting standard Stark physics to CP/T-odd parity mixing in hydrogen-like systems.
 
+## Goal and Audience
+
+- Goal: an \"I can already do this work\" artifact for INTURN 26-2, showing QM competence, perturbative matrix-element workflow, validation discipline, and scientific writing.
+- Primary audience: INT postdocs/faculty mentors who skim quickly.
+
+## 30-Second Read
+
+- Standard Stark benchmarks are reproduced (credibility check).
+- The model is extended to CP/T-odd perturbations in hydrogen-like systems (direct relevance).
+- Results converge with basis cutoff and regenerate from one command (research maturity).
+
 ## Why This Matters for EDM / CPV
 
 Atomic EDM searches are precision tests of CP/T violation beyond the Standard Model.
