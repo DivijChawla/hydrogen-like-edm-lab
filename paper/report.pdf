@@ -1,0 +1,106 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1685 >>
+stream
+BT
+/F1 10 Tf
+72 800 Td
+14 TL
+(Hydrogen-like EDM Lab - Short Report) Tj
+T*
+(Project 1 portfolio artifact for INTURN 26-2) Tj
+T*
+() Tj
+T*
+(Goal:) Tj
+T*
+(Demonstrate matrix-element + perturbation workflow with validation discipline.) Tj
+T*
+() Tj
+T*
+(Validation:) Tj
+T*
+(- selection-rule violations: 0) Tj
+T*
+(- n=2 Stark max abs error: 7.405e-09) Tj
+T*
+(- alpha\(1s\) bound-only: 3.648242) Tj
+T*
+(- alpha\(1s\) exact: 4.500000) Tj
+T*
+() Tj
+T*
+(CP/T-odd toy signal:) Tj
+T*
+(- final perturbative EDM proxy: 4.200718e-06 a.u.) Tj
+T*
+(- final diagonalized EDM proxy: 4.200718e-06 a.u.) Tj
+T*
+() Tj
+T*
+(Convergence table \(n_max, perturbative, diagonalized\):) Tj
+T*
+(  4, 4.085387538113015e-06, 4.085387538029509e-06) Tj
+T*
+(  6, 4.200718452843202e-06, 4.200718452753674e-06) Tj
+T*
+(  8, 4.200718452843202e-06, 4.200718452753677e-06) Tj
+T*
+(  10, 4.200718452843202e-06, 4.200718452753677e-06) Tj
+T*
+(  12, 4.200718452843202e-06, 4.200718452753676e-06) Tj
+T*
+(  14, 4.200718452843202e-06, 4.200718452753677e-06) Tj
+T*
+() Tj
+T*
+(Notes:) Tj
+T*
+(- This repository is a toy-model methodology pipeline.) Tj
+T*
+(- Not yet a full relativistic many-body EDM analysis.) Tj
+T*
+(- Relativistic one-electron hierarchy/ablation audit: outputs/relativistic_ablation/) Tj
+T*
+(- Surrogate many-body correction-layer audit: outputs/manybody_surrogate_ablation/) Tj
+T*
+(- Effective-radius collapse audit: outputs/effective_radius_collapse/) Tj
+T*
+(- Dirac-SPS crossover audit: outputs/dirac_sps_crossover_claim/) Tj
+T*
+(- Blind synthetic inference audit: outputs/inference_blind_audit/) Tj
+T*
+(- Figures: paper/figs/*.png; full writeup: paper/report.md) Tj
+T*
+() Tj
+T*
+(Generated: 2026-02-26 09:33 UTC) Tj
+T*
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001978 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+2048
+%%EOF
