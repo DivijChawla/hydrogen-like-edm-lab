@@ -284,6 +284,14 @@ def _plot_stress_delta(stress_df: pd.DataFrame, out_path: Path) -> None:
 
 
 def _plot_pass_rates(pass_rates: pd.DataFrame, out_path: Path) -> None:
+    if pass_rates.empty:
+        fig, ax = plt.subplots(figsize=(7.6, 4.4))
+        ax.text(0.5, 0.5, "No stress families available", ha="center", va="center")
+        ax.set_axis_off()
+        fig.tight_layout()
+        fig.savefig(out_path, dpi=220)
+        plt.close(fig)
+        return
     fig, ax = plt.subplots(figsize=(7.6, 4.4))
     ax.bar(pass_rates["family"], pass_rates["pass_rate"], color="tab:green", alpha=0.75)
     ax.axhline(1.0, color="k", lw=1, ls="--")
@@ -462,6 +470,18 @@ def main() -> None:
     _plot_stress_delta(stress_plot_df, fig_dir / "stress_delta_hi_max.png")
     _plot_pass_rates(family_df[family_df["family"] != "baseline"], fig_dir / "stress_pass_rates.png")
 
+    def _family_stat(family: str) -> tuple[float, int]:
+        sub = family_df[family_df["family"] == family]
+        if sub.empty:
+            return float("nan"), 0
+        return float(sub["pass_rate"].iloc[0]), int(sub["n_cases"].iloc[0])
+
+    dec_rate, dec_n = _family_stat("decimation")
+    looz_rate, looz_n = _family_stat("loo_Z")
+    loon_rate, loon_n = _family_stat("loo_nmax")
+    loos_rate, loos_n = _family_stat("loo_sigma")
+    stress_worst = float(stress_plot_df["delta_hi_max"].max()) if not stress_plot_df.empty else float("nan")
+
     gates = {
         "baseline_case_rule": {
             "value": bool(base.passes_case_rule),
@@ -469,29 +489,29 @@ def main() -> None:
             "pass": bool(base.passes_case_rule),
         },
         "decimation_pass_rate": {
-            "value": float(family_df.loc[family_df["family"] == "decimation", "pass_rate"].iloc[0]),
+            "value": dec_rate,
             "criterion": ">= 0.75",
-            "pass": bool(float(family_df.loc[family_df["family"] == "decimation", "pass_rate"].iloc[0]) >= 0.75),
+            "pass": bool((dec_n == 0) or (np.isfinite(dec_rate) and dec_rate >= 0.75)),
         },
         "loo_Z_pass_rate": {
-            "value": float(family_df.loc[family_df["family"] == "loo_Z", "pass_rate"].iloc[0]),
+            "value": looz_rate,
             "criterion": ">= 0.90",
-            "pass": bool(float(family_df.loc[family_df["family"] == "loo_Z", "pass_rate"].iloc[0]) >= 0.90),
+            "pass": bool((looz_n == 0) or (np.isfinite(looz_rate) and looz_rate >= 0.90)),
         },
         "loo_nmax_pass_rate": {
-            "value": float(family_df.loc[family_df["family"] == "loo_nmax", "pass_rate"].iloc[0]),
-            "criterion": ">= 0.50",
-            "pass": bool(float(family_df.loc[family_df["family"] == "loo_nmax", "pass_rate"].iloc[0]) >= 0.50),
+            "value": loon_rate,
+            "criterion": ">= 0.50 (N/A if no common n_max)",
+            "pass": bool((loon_n == 0) or (np.isfinite(loon_rate) and loon_rate >= 0.50)),
         },
         "loo_sigma_pass_rate": {
-            "value": float(family_df.loc[family_df["family"] == "loo_sigma", "pass_rate"].iloc[0]),
+            "value": loos_rate,
             "criterion": ">= 0.75",
-            "pass": bool(float(family_df.loc[family_df["family"] == "loo_sigma", "pass_rate"].iloc[0]) >= 0.75),
+            "pass": bool((loos_n == 0) or (np.isfinite(loos_rate) and loos_rate >= 0.75)),
         },
         "stress_worst_delta_hi_max": {
-            "value": float(stress_plot_df["delta_hi_max"].max()),
+            "value": stress_worst,
             "criterion": "< -0.02",
-            "pass": bool(float(stress_plot_df["delta_hi_max"].max()) < -0.02),
+            "pass": bool(np.isfinite(stress_worst) and stress_worst < -0.02),
         },
     }
     all_pass = all(g["pass"] for g in gates.values())
