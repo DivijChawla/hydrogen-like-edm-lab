@@ -1,0 +1,29 @@
+{
+  "joint": {
+    "parameter": "C_S",
+    "full_bound": 3.761955375277803e-09,
+    "full_improvement_factor": 2.418954796700109,
+    "loo_bound_min": 3.761955375277834e-09,
+    "loo_bound_max": 1.1203802770077056e-08,
+    "loo_improvement_min": 0.812224223038283,
+    "loo_improvement_max": 2.4189547967000893,
+    "loo_all_pass_vs_prior": false,
+    "loo_all_pass_vs_prior_excl_self_source": false
+  },
+  "cs-only": {
+    "parameter": "C_S",
+    "skipped": true,
+    "reason": "no matched prior rows for parameter/fit_mode"
+  },
+  "de-only": {
+    "parameter": "d_e",
+    "full_bound": 3.843496433961851e-30,
+    "full_improvement_factor": 1.2710955798241443,
+    "loo_bound_min": 3.843496433961851e-30,
+    "loo_bound_max": 7.8391681360961e-30,
+    "loo_improvement_min": 0.6232104278747773,
+    "loo_improvement_max": 1.2710955798241443,
+    "loo_all_pass_vs_prior": false,
+    "loo_all_pass_vs_prior_excl_self_source": true
+  }
+}

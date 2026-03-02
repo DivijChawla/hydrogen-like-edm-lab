@@ -5,6 +5,42 @@ All notable changes to this project are documented in this file.
 ## [Unreleased]
 
 ### Added
+- PRL-track claim pipeline interfaces and data schema:
+  - new modules: `dhf.py`, `rpa.py`, `mbpt.py`, `cpv_operators.py`, `fit_global.py`, `uq.py`
+  - new CLI commands: `dhf-benchmark`, `cpv-coeff-scan`, `uq-report`, `global-fit`, `literature-compare`, `sota-audit`, `novelty-gate`
+  - experiment schema files under `data/experiments/*.csv`
+  - literature tables and covariance under `data/literature/*.csv` (from JHEP 08 (2024) 100 tables)
+  - fit-mode ladder support in `global-fit`: `joint`, `cs-only`, `de-only`
+  - fit-mode-aware prior-bound comparison (`fit_mode` column in `data/literature/prior_bounds.csv`)
+  - prior-bound CI normalization to fit CI in `literature-compare` (default on; can be disabled)
+  - added direct `d_e` priors for `de-only` mode (Roussy 2023; ACME II 2018)
+  - UQ-conservative SOTA audit outputs (`sota_audit_cs.json`, `sota_audit_de.json`)
+  - calibration gate (`scripts/prl_calibration_gate.py`) that checks legacy single-row bounds against direct-prior references
+  - strict hard-claim aggregator now requires calibration + leave-one-out robustness to pass
+  - feasibility-frontier certificate (`scripts/prl_feasibility_frontier.py`) that exhaustively scans all public-data subsets and proves whether strict SOTA thresholds are achievable
+  - independent GLS cross-check (`scripts/prl_independent_gls_audit.py`) using a separate closed-form implementation over full + leave-one-out cases
+  - hard-claim gate now optionally requires feasibility-certificate checks for frontier-policy runs
+  - hard-claim gate now optionally requires independent-GLS agreement checks
+  - tightened frontier thresholds to data-imposed limits in `make prl-claim`:
+    - `max_single_drop_inflation=2.05`
+    - `max_top_share=0.76`
+    - `min_n_eff=1.57`
+  - preregistered claim card: `paper/prl_claim_preregistration.json`
+  - end-to-end make target: `make prl-claim`
+- Upgraded one-electron Dirac-SPS radial machinery:
+  - replaced small-component proxy scaling with stitched Dirac-Coulomb radial spinors in `hydrogen_edm/hydrogen_edm/dirac_sps.py`
+  - retained `small_component_scale` as an explicit ablation knob
+  - included spinor-angular E1 factors in the Dirac `z` operator assembly.
+- Dirac cross-profile phase audit:
+  - `scripts/dirac_profile_phase_audit.py`
+  - `make dirac-profile-phase-audit`
+  - compares gaussian/yukawa upgraded Dirac runs and gates exponent-separation + sign-phase divergence.
+- Dirac cross-profile RMS-matched control:
+  - `make dirac-profile-phase-audit-rmsmatch`
+  - tests whether cross-profile phase differences persist after effective-size matching.
+- Upgraded Dirac novelty run target:
+  - `make dirac-sps-upgraded`
+  - documents one-electron Dirac-Coulomb scope in CLI/reporting strings.
 - Independent finite-difference radial cross-check path:
   - `hydrogen_edm/hydrogen_edm/independent_fd.py`
   - `scripts/independent_crosscheck.py`
@@ -48,7 +84,8 @@ All notable changes to this project are documented in this file.
 - Adds explicit inversion-discipline checks (coverage, pull consistency, sign recovery, SNR) for synthetic noisy data.
 - Quantifies that cross-profile sign differences are largely a scale-parameter artifact resolved by RMS-radius matching.
 - Provides a reviewer-facing, pre-registered claim/falsifier map to reduce interpretation drift.
-- Adds a reproducible local-exponent crossover analysis that isolates a low-Z to higher-Z sign-flip band in the Dirac-SPS pilot model.
+- Adds a reproducible local-exponent crossover analysis that isolates a low-Z to higher-Z sign-flip band in the Dirac-SPS one-electron model.
+- Moves the relativistic path from a semi-relativistic proxy toward explicit Dirac-Coulomb radial-spinor physics in the one-electron regime.
 
 ## [0.2.0] - 2026-02-26
 

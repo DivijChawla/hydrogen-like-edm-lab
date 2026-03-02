@@ -24,7 +24,7 @@ def _copy_figures(src_dir: Path, dst_dir: Path) -> dict[str, bool]:
     dst_dir.mkdir(parents=True, exist_ok=True)
     for name in ["stark_validation.png", "pt_convergence.png", "scaling_z_and_coupling.png"]:
         shutil.copy2(src_dir / name, dst_dir / name)
-    flags = {"fd": False, "rel": False, "mb": False, "inf": False, "col": False, "xov": False}
+    flags = {"fd": False, "rel": False, "mb": False, "inf": False, "col": False, "xov": False, "phase": False}
     optional = {
         "fd_alpha_cumulative.png": "fd",
         "relativistic_2p_split_vs_z.png": "rel",
@@ -32,6 +32,7 @@ def _copy_figures(src_dir: Path, dst_dir: Path) -> dict[str, bool]:
         "inference_blind_pull_hist.png": "inf",
         "effective_radius_collapse_mismatch.png": "col",
         "dirac_sps_transition_sliding.png": "xov",
+        "dirac_profile_phase_overview.png": "phase",
     }
     for name, key in optional.items():
         path = src_dir / name
@@ -52,6 +53,7 @@ def build_html(
     include_inf: bool,
     include_col: bool,
     include_xov: bool,
+    include_phase: bool,
 ) -> str:
     v = validation
     f = figures["figures"]
@@ -113,6 +115,14 @@ def build_html(
         <div>
           <img src=\"figs/dirac_sps_transition_sliding.png\" alt=\"Dirac-SPS crossover\" />
           <p class=\"muted\">Dirac-SPS local exponent crossover: low-Z negative to higher-Z positive band.</p>
+        </div>
+"""
+    phase_card = ""
+    if include_phase:
+        phase_card = """
+        <div>
+          <img src=\"figs/dirac_profile_phase_overview.png\" alt=\"Dirac profile phase audit\" />
+          <p class=\"muted\">Upgraded one-electron Dirac profile audit: gaussian vs yukawa phase separation.</p>
         </div>
 """
 
@@ -233,13 +243,14 @@ def build_html(
 {inf_card}
 {col_card}
 {xov_card}
+{phase_card}
       </div>
     </section>
 
     <section class=\"panel\">
       <h2>Recent Research Updates (v0.2.0)</h2>
       <ul>
-        <li>Added Dirac-SPS pilot scan and extracted Z/sigma scaling in a semi-relativistic proxy model.</li>
+        <li>Added one-electron Dirac-SPS scans with explicit Dirac-Coulomb radial spinors and finite-size nucleus profiles.</li>
         <li>Added independent-particle many-electron demo to test shell-occupancy aggregation behavior.</li>
         <li>Added profile-family controls with RMS-radius matching and a claim-audit dossier.</li>
         <li>Added uncertainty budget decomposition beyond basis cutoff (method gap, quadrature, profile sensitivity).</li>
@@ -249,6 +260,7 @@ def build_html(
         <li>Added a blind synthetic coupling-inference audit with coverage/pull/SNR gates.</li>
         <li>Added an effective-radius collapse audit to quantify profile-family alignment after RMS-size matching.</li>
         <li>Added a Dirac-SPS local-exponent crossover audit to localize a sign-flip transition band in Z.</li>
+        <li>Added Dirac cross-profile phase audits (equal-parameter and RMS-matched controls) to separate profile-shape effects from effective-size effects.</li>
       </ul>
       <p>
         Full release notes: <a href=\"{changelog_url}\">CHANGELOG.md</a>.
@@ -313,6 +325,7 @@ def main() -> None:
         include_inf=copied["inf"],
         include_col=copied["col"],
         include_xov=copied["xov"],
+        include_phase=copied["phase"],
     )
     (docs / "index.html").write_text(html, encoding="utf-8")
 

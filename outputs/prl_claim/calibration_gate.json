@@ -1,0 +1,28 @@
+{
+  "rel_tolerance": 0.2,
+  "all_pass": true,
+  "num_rows": 2,
+  "num_pass": 2,
+  "num_fail": 0,
+  "detail_csv": "outputs/prl_claim/calibration_gate_detail.csv",
+  "rows": [
+    {
+      "source": "Roussy et al., Science 381 (2023) 46-50",
+      "obs_id": "hff_jila",
+      "status": "ok",
+      "prior_bound": 4.1e-30,
+      "legacy_bound": 4.1000011191997364e-30,
+      "rel_error": 2.7297554538582736e-07,
+      "pass": true
+    },
+    {
+      "source": "Andreev et al., Nature 562 (2018) 355-360",
+      "obs_id": "acme2_tho",
+      "status": "ok",
+      "prior_bound": 1.1e-29,
+      "legacy_bound": 1.1000223658643116e-29,
+      "rel_error": 2.033260391969645e-05,
+      "pass": true
+    }
+  ]
+}

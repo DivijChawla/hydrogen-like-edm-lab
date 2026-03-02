@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Novelty-gate scan for the pilot Dirac-SPS workflow."""
+"""Novelty-gate scan for the one-electron Dirac-SPS workflow."""
 
 from __future__ import annotations
 
@@ -339,7 +339,7 @@ def main() -> None:
     (out_dir / "claim_audit.md").write_text(
         "\n".join(
             [
-                "# Dirac-SPS Pilot Claim Audit",
+                "# Dirac-SPS One-Electron Claim Audit",
                 "",
                 f"- profile: `{args.nuclear_profile}`",
                 f"- scan rows: {len(df)}",
@@ -350,7 +350,7 @@ def main() -> None:
                 f"[{fit.get('exp_sigma_lo', float('nan')):.3f}, {fit.get('exp_sigma_hi', float('nan')):.3f}]",
                 f"- status: {status}",
                 "",
-                "Note: this is a semi-relativistic pilot implementation, not a full Dirac many-body EDM calculation.",
+                "Note: this is a one-electron Dirac-Coulomb model, not a full many-body EDM calculation.",
             ]
         )
         + "\n",

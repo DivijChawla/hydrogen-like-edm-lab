@@ -1,0 +1,4 @@
+source_contains,obs_id,note
+Baron et al.,acme1_tho,Map ACME I direct prior to direct-eEDM table row
+Andreev et al.,acme2_tho,Map ACME II direct prior to direct-eEDM table row
+Roussy et al.,hff_jila,Map HfF+ direct prior to direct-eEDM table row

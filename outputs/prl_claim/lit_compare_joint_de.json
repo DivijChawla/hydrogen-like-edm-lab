@@ -1,0 +1,23 @@
+{
+  "best_bound": 1.757880486793662e-29,
+  "comparability_note": "Direct bound ranking is valid only when nuisance-parameter closure and operator basis match between fits.",
+  "fit_ci_level": 0.95,
+  "fit_mode": "joint",
+  "fit_summary_path": "outputs/prl_claim/global_fit_joint.json",
+  "improvement_factor": 2.389240924825734,
+  "is_stronger_than_prior_best": true,
+  "parameter": "d_e",
+  "prior_best": 4.2e-29,
+  "prior_bounds_path": "data/literature/prior_bounds.csv",
+  "prior_rows": [
+    {
+      "bound": 4.2e-29,
+      "ci_level": 0.95,
+      "fit_mode": "joint",
+      "note": "Global fit using former EDM experiments",
+      "parameter": "d_e",
+      "source": "Gaul, Berger et al. JHEP 08 (2024) 100, Table 4",
+      "source_doi": "10.1007/JHEP08(2024)100"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "conservative": {
+    "bound": 3.843501984836471e-30,
+    "improvement_factor": 1.271093744078457,
+    "passes_vs_prior": true
+  },
+  "fit_mode": "de-only",
+  "nominal": {
+    "bound": 3.843501984836471e-30,
+    "improvement_factor": 1.271093744078457,
+    "passes_vs_prior": true
+  },
+  "parameter": "d_e",
+  "prior_best": 4.8854513282787704e-30,
+  "safety_factor": 0.0,
+  "sources": {
+    "fit_summary_path": "outputs/prl_claim/global_fit_de_only.json",
+    "prior_bounds_path": "data/literature/prior_bounds.csv",
+    "uq_summary_path": "outputs/prl_claim/uq_report.json"
+  },
+  "uq_total_frac": 0.34442327354700575
+}

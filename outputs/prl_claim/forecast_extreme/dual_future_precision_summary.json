@@ -1,0 +1,12 @@
+{
+  "ci_level": 0.95,
+  "thresholds": {
+    "max_single_drop_inflation": 1.25,
+    "max_top_share": 0.6,
+    "min_n_eff": 3.0
+  },
+  "num_scan_points": 400,
+  "passes_any_point": false,
+  "best_passing_point": null,
+  "table_csv": "outputs/prl_claim/forecast_extreme/dual_future_precision_scan.csv"
+}

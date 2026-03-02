@@ -1,0 +1,3 @@
+obs_id,fit_mode,parameter,prior_source_contains,note
+gaul2024_hff,de-only,d_e,Roussy et al.,"Exclude HfF+ direct prior when dropping HfF+ row"
+gaul2024_tho,de-only,d_e,Andreev et al.,"Exclude ACME II direct prior when dropping ThO row"

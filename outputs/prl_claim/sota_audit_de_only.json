@@ -1,0 +1,29 @@
+{
+  "conservative": {
+    "bound": 3.9219351366957664e-30,
+    "improvement_factor": 1.2456736682276615,
+    "passes_vs_prior": true
+  },
+  "fit_mode": "de-only",
+  "nominal": {
+    "bound": 3.843496433961851e-30,
+    "improvement_factor": 1.2710955798241443,
+    "passes_vs_prior": true
+  },
+  "parameter": "d_e",
+  "prior_best": 4.8854513282787704e-30,
+  "rows": {
+    "rows_used": 11,
+    "rows_with_literature_coeff": 11,
+    "rows_with_model_coeff": 0
+  },
+  "safety_factor": 1.0,
+  "sources": {
+    "fit_summary_path": "outputs/prl_claim/global_fit_de_only.json",
+    "prior_bounds_path": "data/literature/prior_bounds.csv",
+    "uq_summary_path": "outputs/prl_claim/uq_report.json"
+  },
+  "uq_policy": "auto",
+  "uq_total_frac_effective": 0.02,
+  "uq_total_frac_raw": 0.34442327354700575
+}

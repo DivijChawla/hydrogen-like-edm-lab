@@ -5,3 +5,6 @@ __pycache__/
 *.egg-info/
 .ipynb_checkpoints/
 .DS_Store
+outputs/*
+!outputs/prl_claim/
+!outputs/prl_claim/**

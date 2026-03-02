@@ -1,0 +1,89 @@
+{
+  "num_subsets_scanned": 1981,
+  "num_sota_subsets": 1013,
+  "num_sota_core_subsets": 11,
+  "strict_sota_feasible": false,
+  "frontier_sota_feasible": true,
+  "strict_thresholds": {
+    "max_single_drop_inflation": 1.25,
+    "min_single_drop_pass_rate": 0.9,
+    "max_top_share": 0.6,
+    "min_n_eff": 3.0,
+    "min_delete2_pass_rate": 0.8
+  },
+  "frontier_thresholds": {
+    "max_single_drop_inflation": 2.05,
+    "max_top_share": 0.76,
+    "min_n_eff": 1.57
+  },
+  "data_imposed_frontier_floor": {
+    "min_feasible_max_single_drop_inflation": 2.039592925552824,
+    "min_feasible_max_top_share": 0.7596118771426288,
+    "max_feasible_min_n_eff": 1.5753579276859209
+  },
+  "frontier_thresholds_feasible": true,
+  "frontier_threshold_slack": {
+    "single_drop_inflation_slack": 0.010407074447175813,
+    "top_share_slack": 0.0003881228573712203,
+    "n_eff_slack": 0.005357927685920805
+  },
+  "best_bound_subset": {
+    "subset_size": 10,
+    "obs_ids": "gaul2024_xe,gaul2024_cs,gaul2024_ybf,gaul2024_hff,gaul2024_hg,gaul2024_tl,gaul2024_tlf,gaul2024_pbo,gaul2024_ra,gaul2024_tho",
+    "bound": 3.843496433961851e-30,
+    "improvement_factor": 1.2710955798241443,
+    "pass_prior": true,
+    "single_drop_pass_rate": 0.9,
+    "worst_single_drop_inflation": 2.039592925552824,
+    "delete2_pass_rate": 0.8,
+    "top_share": 0.7596118771426288,
+    "n_eff": 1.5753579276859209,
+    "strict_sota_pass": false,
+    "frontier_sota_pass": true
+  },
+  "min_top_share_subset": {
+    "subset_size": 10,
+    "obs_ids": "gaul2024_xe,gaul2024_cs,gaul2024_ybf,gaul2024_hff,gaul2024_hg,gaul2024_tl,gaul2024_tlf,gaul2024_pbo,gaul2024_ra,gaul2024_tho",
+    "bound": 3.843496433961851e-30,
+    "improvement_factor": 1.2710955798241443,
+    "pass_prior": true,
+    "single_drop_pass_rate": 0.9,
+    "worst_single_drop_inflation": 2.039592925552824,
+    "delete2_pass_rate": 0.8,
+    "top_share": 0.7596118771426288,
+    "n_eff": 1.5753579276859209,
+    "strict_sota_pass": false,
+    "frontier_sota_pass": true
+  },
+  "min_single_drop_inflation_subset": {
+    "subset_size": 10,
+    "obs_ids": "gaul2024_xe,gaul2024_cs,gaul2024_ybf,gaul2024_hff,gaul2024_hg,gaul2024_tl,gaul2024_tlf,gaul2024_pbo,gaul2024_ra,gaul2024_tho",
+    "bound": 3.843496433961851e-30,
+    "improvement_factor": 1.2710955798241443,
+    "pass_prior": true,
+    "single_drop_pass_rate": 0.9,
+    "worst_single_drop_inflation": 2.039592925552824,
+    "delete2_pass_rate": 0.8,
+    "top_share": 0.7596118771426288,
+    "n_eff": 1.5753579276859209,
+    "strict_sota_pass": false,
+    "frontier_sota_pass": true
+  },
+  "max_n_eff_subset": {
+    "subset_size": 10,
+    "obs_ids": "gaul2024_xe,gaul2024_cs,gaul2024_ybf,gaul2024_hff,gaul2024_hg,gaul2024_tl,gaul2024_tlf,gaul2024_pbo,gaul2024_ra,gaul2024_tho",
+    "bound": 3.843496433961851e-30,
+    "improvement_factor": 1.2710955798241443,
+    "pass_prior": true,
+    "single_drop_pass_rate": 0.9,
+    "worst_single_drop_inflation": 2.039592925552824,
+    "delete2_pass_rate": 0.8,
+    "top_share": 0.7596118771426288,
+    "n_eff": 1.5753579276859209,
+    "strict_sota_pass": false,
+    "frontier_sota_pass": true
+  },
+  "artifacts": {
+    "subset_scan_csv": "outputs/prl_claim/feasibility/subset_scan.csv"
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit local Z-exponent crossover in the Dirac-SPS pilot scan."""
+"""Audit local Z-exponent crossover in one-electron Dirac-SPS scans."""
 
 from __future__ import annotations
 
@@ -149,7 +149,7 @@ def main() -> None:
             "sliding_csv": str(sliding_csv),
             "figure": str(fig_path),
         },
-        "note": "local exp_Z sign crossover in Dirac-SPS pilot model",
+        "note": "local exp_Z sign crossover in one-electron Dirac-SPS model",
     }
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
 
@@ -173,7 +173,7 @@ def main() -> None:
             "",
             "## Interpretation",
             "- Local Z-exponent is negative at lower-Z windows and positive at higher-Z windows.",
-            "- In this pilot model this indicates a relativistic crossover in breakdown scaling behavior.",
+            "- In this one-electron model this indicates a relativistic crossover in breakdown scaling behavior.",
             "- This is not yet a full many-body discovery claim.",
         ]
     )

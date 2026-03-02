@@ -1,0 +1,21 @@
+{
+  "ci_level": 0.95,
+  "thresholds": {
+    "max_single_drop_inflation": 1.25,
+    "max_top_share": 0.6,
+    "min_n_eff": 3.0
+  },
+  "num_points": 240,
+  "any_passing_program": true,
+  "minimum_n_future_for_pass": 2,
+  "best_minimum_program": {
+    "n_future": 2,
+    "sigma_future": 2.5399983964682933e-30,
+    "bound_de": 2.5959381574682545e-30,
+    "improvement_factor": 1.8819598279811927,
+    "worst_single_drop_inflation": 1.2370396704368491,
+    "top_share": 0.34651933000020524,
+    "n_eff": 3.571847455719635
+  },
+  "table_csv": "outputs/prl_claim/forecast/program_requirement_scan.csv"
+}

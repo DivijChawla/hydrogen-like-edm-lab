@@ -1,0 +1,16 @@
+{
+  "ci_level": 0.95,
+  "rel_tol": 1e-10,
+  "num_cases": 12,
+  "all_pass": true,
+  "max_rel_diff": 3.177694144268955e-16,
+  "worst_case": {
+    "drop_obs_id": "gaul2024_tho",
+    "bound_primary": 4.409796540211686e-30,
+    "bound_independent": 4.409796540211684e-30,
+    "abs_diff": 1.401298464324817e-45,
+    "rel_diff": 3.177694144268955e-16,
+    "pass_rel_tol": true
+  },
+  "detail_csv": "outputs/prl_claim/independent_gls/independent_gls_detail.csv"
+}

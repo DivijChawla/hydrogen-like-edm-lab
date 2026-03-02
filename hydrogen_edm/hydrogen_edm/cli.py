@@ -11,8 +11,18 @@ import pandas as pd
 
 from .basis_dirac import build_dirac_basis
 from .basis_nonrel import basis_summary, build_nlm_basis
+from .dhf import run_dhf_benchmark
 from .dirac_sps import dirac_sps_edm_diagonalized, dirac_sps_edm_perturbative
+from .fit_global import (
+    conservative_bound_with_uq,
+    evaluate_novelty_gate,
+    load_json,
+    summarize_global_fit,
+    summarize_literature_comparison,
+    summarize_sota_audit,
+)
 from .hamiltonian import build_hamiltonian
+from .mbpt import apply_mbpt_dataframe
 from .many_electron import build_configuration, many_electron_edm_diagonalized, many_electron_edm_perturbative
 from .observables import (
     induced_dipole,
@@ -24,11 +34,17 @@ from .observables import (
     stark_n2_expected_shifts,
 )
 from .operators import build_z_matrix
+from .rpa import apply_rpa_dataframe
 from .solver import diagonalize
+from .uq import summarize_from_coeff_scan
 
 
 def _parse_nmax_list(value: str) -> list[int]:
     return [int(v.strip()) for v in value.split(",") if v.strip()]
+
+
+def _parse_csv_list(value: str) -> list[str]:
+    return [v.strip() for v in value.split(",") if v.strip()]
 
 
 def _write_optional_json(payload: dict, path: str | None) -> None:
@@ -201,7 +217,7 @@ def cmd_dirac_sps(args: argparse.Namespace) -> None:
         "edm_perturbative": d_pert,
         "edm_diagonalized": d_diag,
         "abs_difference": float(abs(d_diag - d_pert)),
-        "note": "pilot semi-relativistic Dirac-SPS proxy",
+        "note": "one-electron Dirac-Coulomb radial-spinor model (not many-body)",
     }
     _write_optional_json(payload, args.output)
 
@@ -239,6 +255,138 @@ def cmd_many_electron(args: argparse.Namespace) -> None:
         "contributions_diagonalized": c_diag,
         "note": "independent-particle many-electron proxy (not full many-body)",
     }
+    _write_optional_json(payload, args.output)
+
+
+def cmd_dhf_benchmark(args: argparse.Namespace) -> None:
+    coeff_df, summary = run_dhf_benchmark(
+        systems=_parse_csv_list(args.systems),
+        n_max_list=_parse_nmax_list(args.n_max_list),
+        nuclear_models=_parse_csv_list(args.nuclear_model_list),
+        data_dir=args.data_dir,
+        rel_threshold=args.calibration_threshold,
+        sigma=args.sigma,
+    )
+    if args.coeff_output:
+        p = Path(args.coeff_output)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        coeff_df.to_csv(p, index=False)
+        summary["coeff_table"] = str(p)
+    _write_optional_json(summary, args.output)
+
+
+def cmd_cpv_coeff_scan(args: argparse.Namespace) -> None:
+    coeff_dhf, summary = run_dhf_benchmark(
+        systems=_parse_csv_list(args.systems),
+        n_max_list=_parse_nmax_list(args.n_max_list),
+        nuclear_models=_parse_csv_list(args.nuclear_model_list),
+        data_dir=args.data_dir,
+        rel_threshold=args.calibration_threshold,
+        sigma=args.sigma,
+    )
+    coeff_rpa = apply_rpa_dataframe(coeff_dhf)
+    coeff_mbpt = apply_mbpt_dataframe(coeff_rpa)
+
+    dhf_rows = coeff_dhf.copy()
+    dhf_rows["correlation_level"] = "dhf"
+    dhf_rows["k_cs_final"] = dhf_rows["k_cs_dhf"]
+    dhf_rows["k_de_final"] = dhf_rows["k_de_dhf"]
+    dhf_rows["mbpt_order3_frac_est"] = 0.0
+
+    rpa_rows = coeff_rpa.copy()
+    rpa_rows["correlation_level"] = "rpa"
+    rpa_rows["k_cs_final"] = rpa_rows["k_cs_rpa"]
+    rpa_rows["k_de_final"] = rpa_rows["k_de_rpa"]
+    rpa_rows["mbpt_order3_frac_est"] = 0.0
+
+    mbpt_rows = coeff_mbpt.copy()
+    mbpt_rows["correlation_level"] = "mbpt2"
+    mbpt_rows["k_cs_final"] = mbpt_rows["k_cs_mbpt2"]
+    mbpt_rows["k_de_final"] = mbpt_rows["k_de_mbpt2"]
+
+    all_rows = pd.concat([dhf_rows, rpa_rows, mbpt_rows], ignore_index=True, sort=False)
+    all_rows = all_rows.sort_values(["system", "nuclear_model", "n_max", "correlation_level"]).reset_index(drop=True)
+
+    out = Path(args.output)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    all_rows.to_csv(out, index=False)
+
+    payload = dict(summary)
+    payload["rows"] = int(len(all_rows))
+    payload["coeff_table"] = str(out)
+    if args.summary:
+        s = Path(args.summary)
+        s.parent.mkdir(parents=True, exist_ok=True)
+        s.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        print(f"Wrote {s}")
+    print(f"Wrote {out}")
+
+
+def cmd_uq_report(args: argparse.Namespace) -> None:
+    coeff_df = pd.read_csv(args.coeff_table)
+    report = summarize_from_coeff_scan(coeff_df)
+    payload = {
+        "total_frac": report.total_frac,
+        "dominant_component": report.dominant_component,
+        "components": report.components,
+    }
+    _write_optional_json(payload, args.output)
+
+
+def cmd_global_fit(args: argparse.Namespace) -> None:
+    summary, used = summarize_global_fit(
+        experiment_pattern=args.experiment_pattern,
+        coeff_table=args.coeff_table,
+        nuclear_model=args.nuclear_model,
+        n_max=args.n_max,
+        ci_level=args.ci_level,
+        blind_tag=args.blind_tag,
+        covariance_table=args.covariance_table,
+        fit_mode=args.fit_mode,
+    )
+    if args.used_rows_output:
+        p = Path(args.used_rows_output)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        used.to_csv(p, index=False)
+        summary["used_rows_table"] = str(p)
+    _write_optional_json(summary, args.output)
+
+
+def cmd_literature_compare(args: argparse.Namespace) -> None:
+    payload = summarize_literature_comparison(
+        fit_summary_path=args.fit_summary,
+        prior_bounds_path=args.prior_bounds,
+        parameter=args.parameter,
+        fit_mode=args.fit_mode,
+        normalize_to_fit_ci=args.normalize_to_fit_ci,
+    )
+    _write_optional_json(payload, args.output)
+
+
+def cmd_sota_audit(args: argparse.Namespace) -> None:
+    payload = summarize_sota_audit(
+        fit_summary_path=args.fit_summary,
+        uq_summary_path=args.uq_summary,
+        prior_bounds_path=args.prior_bounds,
+        parameter=args.parameter,
+        fit_mode=args.fit_mode,
+        safety_factor=args.safety_factor,
+        uq_policy=args.uq_policy,
+    )
+    _write_optional_json(payload, args.output)
+
+
+def cmd_novelty_gate(args: argparse.Namespace) -> None:
+    fit_summary = load_json(args.fit_summary)
+    uq_summary = load_json(args.uq_summary)
+    benchmark_summary = load_json(args.benchmark_summary)
+    prereg = load_json(args.prereg_card)
+    payload = evaluate_novelty_gate(
+        fit_summary=fit_summary,
+        uq_summary=uq_summary,
+        benchmark_summary=benchmark_summary,
+        prereg_card=prereg,
+    )
     _write_optional_json(payload, args.output)
 
 
@@ -296,7 +444,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_fig.add_argument("--output", type=str, default=None)
     p_fig.set_defaults(func=cmd_make_figures)
 
-    p_dirac = sub.add_parser("dirac-sps", help="Pilot Dirac-SPS EDM proxy")
+    p_dirac = sub.add_parser("dirac-sps", help="One-electron Dirac-SPS EDM model")
     p_dirac.add_argument("--n-max", type=int, default=6)
     p_dirac.add_argument("--z", type=int, default=30)
     p_dirac.add_argument("--c-s", type=float, default=1e-4)
@@ -318,6 +466,74 @@ def build_parser() -> argparse.ArgumentParser:
     p_many.add_argument("--e-field", type=float, default=0.0)
     p_many.add_argument("--output", type=str, default=None)
     p_many.set_defaults(func=cmd_many_electron)
+
+    p_dhf = sub.add_parser("dhf-benchmark", help="Run DHF-like benchmark/calibration gate on Cs,Tl,Fr")
+    p_dhf.add_argument("--systems", type=str, default="Cs,Tl,Fr")
+    p_dhf.add_argument("--n-max-list", type=str, default="4,6,8")
+    p_dhf.add_argument("--nuclear-model-list", type=str, default="fermi,gaussian")
+    p_dhf.add_argument("--data-dir", type=str, default="data/experiments")
+    p_dhf.add_argument("--calibration-threshold", type=float, default=0.12)
+    p_dhf.add_argument("--sigma", type=float, default=0.12)
+    p_dhf.add_argument("--coeff-output", type=str, default=None)
+    p_dhf.add_argument("--output", type=str, default=None)
+    p_dhf.set_defaults(func=cmd_dhf_benchmark)
+
+    p_coeff = sub.add_parser("cpv-coeff-scan", help="Build DHF/RPA/MBPT2 coefficient table for C_S and d_e")
+    p_coeff.add_argument("--systems", type=str, default="Cs,Tl,Fr")
+    p_coeff.add_argument("--n-max-list", type=str, default="4,6,8")
+    p_coeff.add_argument("--nuclear-model-list", type=str, default="fermi,gaussian")
+    p_coeff.add_argument("--data-dir", type=str, default="data/experiments")
+    p_coeff.add_argument("--calibration-threshold", type=float, default=0.12)
+    p_coeff.add_argument("--sigma", type=float, default=0.12)
+    p_coeff.add_argument("--output", type=str, required=True)
+    p_coeff.add_argument("--summary", type=str, default=None)
+    p_coeff.set_defaults(func=cmd_cpv_coeff_scan)
+
+    p_uq = sub.add_parser("uq-report", help="Build uncertainty decomposition from coefficient scan")
+    p_uq.add_argument("--coeff-table", type=str, required=True)
+    p_uq.add_argument("--output", type=str, default=None)
+    p_uq.set_defaults(func=cmd_uq_report)
+
+    p_fit = sub.add_parser("global-fit", help="Joint C_S,d_e fit using experiment tables and coefficient scan")
+    p_fit.add_argument("--experiment-pattern", type=str, default="data/literature/gaul_berger_2024_former_experiments.csv")
+    p_fit.add_argument("--coeff-table", type=str, required=True)
+    p_fit.add_argument("--covariance-table", type=str, default=None)
+    p_fit.add_argument("--nuclear-model", type=str, default="fermi")
+    p_fit.add_argument("--n-max", type=int, default=None)
+    p_fit.add_argument("--ci-level", type=float, default=0.95)
+    p_fit.add_argument("--blind-tag", type=str, default=None)
+    p_fit.add_argument("--fit-mode", type=str, default="joint", choices=["joint", "cs-only", "de-only"])
+    p_fit.add_argument("--used-rows-output", type=str, default=None)
+    p_fit.add_argument("--output", type=str, default=None)
+    p_fit.set_defaults(func=cmd_global_fit)
+
+    p_lit = sub.add_parser("literature-compare", help="Compare fitted bound against literature-referenced prior bounds")
+    p_lit.add_argument("--fit-summary", type=str, required=True)
+    p_lit.add_argument("--prior-bounds", type=str, default="data/literature/prior_bounds.csv")
+    p_lit.add_argument("--parameter", type=str, default="C_S")
+    p_lit.add_argument("--fit-mode", type=str, default="joint", choices=["joint", "cs-only", "de-only"])
+    p_lit.add_argument("--normalize-to-fit-ci", action=argparse.BooleanOptionalAction, default=True)
+    p_lit.add_argument("--output", type=str, default=None)
+    p_lit.set_defaults(func=cmd_literature_compare)
+
+    p_audit = sub.add_parser("sota-audit", help="Conservative SOTA audit with UQ-inflated bound")
+    p_audit.add_argument("--fit-summary", type=str, required=True)
+    p_audit.add_argument("--uq-summary", type=str, required=True)
+    p_audit.add_argument("--prior-bounds", type=str, default="data/literature/prior_bounds.csv")
+    p_audit.add_argument("--parameter", type=str, default="C_S")
+    p_audit.add_argument("--fit-mode", type=str, default="joint", choices=["joint", "cs-only", "de-only"])
+    p_audit.add_argument("--safety-factor", type=float, default=1.0)
+    p_audit.add_argument("--uq-policy", type=str, default="auto", choices=["auto", "full", "fit-only"])
+    p_audit.add_argument("--output", type=str, default=None)
+    p_audit.set_defaults(func=cmd_sota_audit)
+
+    p_gate = sub.add_parser("novelty-gate", help="Evaluate preregistered novelty gate")
+    p_gate.add_argument("--fit-summary", type=str, required=True)
+    p_gate.add_argument("--uq-summary", type=str, required=True)
+    p_gate.add_argument("--benchmark-summary", type=str, required=True)
+    p_gate.add_argument("--prereg-card", type=str, default="paper/prl_claim_preregistration.json")
+    p_gate.add_argument("--output", type=str, default=None)
+    p_gate.set_defaults(func=cmd_novelty_gate)
 
     return parser
 

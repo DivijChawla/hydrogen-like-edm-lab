@@ -1,0 +1,27 @@
+{
+  "fit_summary_path": "outputs/prl_claim/global_fit.json",
+  "prior_bounds_path": "data/literature/prior_bounds.csv",
+  "plot_path": "paper/figs/prl_exclusion_joint.png",
+  "fit_mode": "joint",
+  "best_fit": {
+    "c_s_hat": 0.0,
+    "d_e_hat": 0.0
+  },
+  "covariance": {
+    "var_c_s": 3.6840973458682895e-18,
+    "var_d_e": 7.169148393659763e-59,
+    "cov_csd": -1.5809841236822814e-38
+  },
+  "contours": {
+    "68%": {
+      "delta_chi2": 2.3
+    },
+    "90%": {
+      "delta_chi2": 4.61
+    },
+    "95%": {
+      "delta_chi2": 5.99
+    }
+  },
+  "method": "Generalized least squares with explicit covariance; no likelihood-free inference or black-box ML."
+}

@@ -1,0 +1,20 @@
+{
+  "created_utc": "2026-02-26T00:00:00Z",
+  "claim_statement": "This pipeline sets the strongest bound on C_S under the declared assumptions and uncertainty controls.",
+  "track": "new_bound",
+  "target_parameter": "C_S",
+  "nuisance_parameter": "d_e",
+  "ci_level": 0.95,
+  "prior_best_bound": 9.1e-09,
+  "min_improvement_factor": 1.25,
+  "max_total_uq_frac": 0.35,
+  "max_chi2_ndof": 3.0,
+  "systems": ["Cs", "Tl", "Fr"],
+  "non_negotiables": [
+    "all calibration gates pass",
+    "basis-convergence gate passes",
+    "joint C_S,d_e fit completed",
+    "uncertainty budget explicit and below max_total_uq_frac"
+  ],
+  "scope_boundary": "No claim of new fundamental physics unless novelty gate passes."
+}

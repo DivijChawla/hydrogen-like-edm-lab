@@ -1,0 +1,12 @@
+obs_id_i,obs_id_j,covariance,source,note
+gaul2024_xe,gaul2024_xe,4.9e-55,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_cs,gaul2024_cs,4.9e-47,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_yb,gaul2024_yb,4.9e-47,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_ybf,gaul2024_ybf,9.0e-42,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_hff,gaul2024_hff,8.1e-43,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_hg,gaul2024_hg,9.0e-60,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_tl,gaul2024_tl,1.6e-49,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_tlf,gaul2024_tlf,9.0e-46,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_pbo,gaul2024_pbo,4.0e-36,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_ra,gaul2024_ra,3.6e-47,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"
+gaul2024_tho,gaul2024_tho,1.6e-41,10.1007/JHEP08(2024)100,"diag from sigma_d^2 (Table 1)"

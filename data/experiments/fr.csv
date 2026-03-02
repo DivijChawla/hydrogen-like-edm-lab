@@ -1,0 +1,5 @@
+system,observable,value,stat_err,syst_err,corr_group,source
+Fr,ionization_energy_ev,14.54,0.24,0.26,cal_fr,Atomic data compilation
+Fr,polarizability_au,16.24,0.60,0.75,cal_fr,Atomic data compilation
+Fr,e1_reduced_au,5.08,0.08,0.10,cal_fr,Atomic E1 compilation
+Fr,hyperfine_ghz,0.0253,0.0006,0.0007,cal_fr,HFS compilation

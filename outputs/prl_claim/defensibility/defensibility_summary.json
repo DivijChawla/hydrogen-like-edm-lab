@@ -1,0 +1,219 @@
+{
+  "fit_mode": "de-only",
+  "full_bound": 3.843496433961851e-30,
+  "full_improvement_factor": 1.2710955798241443,
+  "single_drop": {
+    "num_cases": 11,
+    "pass_rate": 0.9090909090909091,
+    "pass_rate_excl_self_source": 1.0,
+    "all_pass_excl_self_source": true,
+    "worst_inflation_factor": 2.039592925552824,
+    "top_rows": [
+      {
+        "fit_mode": "de-only",
+        "drop_obs_id": "gaul2024_hff",
+        "parameter": "d_e",
+        "bound": 7.8391681360961e-30,
+        "improvement_factor": 0.6232104278747773,
+        "passes_vs_prior": false,
+        "improvement_factor_excl_self_source": 1.672027977225012,
+        "passes_vs_prior_excl_self_source": true,
+        "obs_id": "gaul2024_hff",
+        "system": "HfF+",
+        "inflation_factor": 2.039592925552824,
+        "delta_bound_pct": 103.9592925552824
+      },
+      {
+        "fit_mode": "de-only",
+        "drop_obs_id": "gaul2024_tho",
+        "parameter": "d_e",
+        "bound": 4.4097965402116864e-30,
+        "improvement_factor": 1.1078632049641572,
+        "passes_vs_prior": true,
+        "improvement_factor_excl_self_source": 1.1078632049641572,
+        "passes_vs_prior_excl_self_source": true,
+        "obs_id": "gaul2024_tho",
+        "system": "ThO",
+        "inflation_factor": 1.147339828715828,
+        "delta_bound_pct": 14.733982871582807
+      },
+      {
+        "fit_mode": "de-only",
+        "drop_obs_id": "gaul2024_ybf",
+        "parameter": "d_e",
+        "bound": 3.8435530027054195e-30,
+        "improvement_factor": 1.2710768720608183,
+        "passes_vs_prior": true,
+        "improvement_factor_excl_self_source": 1.2710768720608183,
+        "passes_vs_prior_excl_self_source": true,
+        "obs_id": "gaul2024_ybf",
+        "system": "YbF",
+        "inflation_factor": 1.000014718042423,
+        "delta_bound_pct": 0.0014718042423034206
+      },
+      {
+        "fit_mode": "de-only",
+        "drop_obs_id": "gaul2024_tl",
+        "parameter": "d_e",
+        "bound": 3.843515352886244e-30,
+        "improvement_factor": 1.2710893231140852,
+        "passes_vs_prior": true,
+        "improvement_factor_excl_self_source": 1.2710893231140852,
+        "passes_vs_prior_excl_self_source": true,
+        "obs_id": "gaul2024_tl",
+        "system": "Tl",
+        "inflation_factor": 1.0000049223213077,
+        "delta_bound_pct": 0.0004922321307665456
+      },
+      {
+        "fit_mode": "de-only",
+        "drop_obs_id": "gaul2024_hg",
+        "parameter": "d_e",
+        "bound": 3.8435019847978614e-30,
+        "improvement_factor": 1.2710937440912258,
+        "passes_vs_prior": true,
+        "improvement_factor_excl_self_source": 1.2710937440912258,
+        "passes_vs_prior_excl_self_source": true,
+        "obs_id": "gaul2024_hg",
+        "system": "Hg",
+        "inflation_factor": 1.00000144421521,
+        "delta_bound_pct": 0.00014442152100890837
+      }
+    ]
+  },
+  "delete2": {
+    "num_cases": 55,
+    "pass_rate": 0.8181818181818182,
+    "worst_inflation_factor": 153.9785864405752,
+    "top_rows": [
+      {
+        "drop_obs_id_1": "gaul2024_hff",
+        "drop_obs_id_2": "gaul2024_tho",
+        "drop_system_1": "HfF+",
+        "drop_system_2": "ThO",
+        "bound": 5.918161478908375e-28,
+        "inflation_factor": 153.9785864405752,
+        "improvement_factor": 0.00825501525379113,
+        "passes_vs_prior": false
+      },
+      {
+        "drop_obs_id_1": "gaul2024_ybf",
+        "drop_obs_id_2": "gaul2024_hff",
+        "drop_system_1": "YbF",
+        "drop_system_2": "HfF+",
+        "bound": 7.839648131769126e-30,
+        "inflation_factor": 2.0397178107143623,
+        "improvement_factor": 0.6231722707657161,
+        "passes_vs_prior": false
+      },
+      {
+        "drop_obs_id_1": "gaul2024_hff",
+        "drop_obs_id_2": "gaul2024_tl",
+        "drop_system_1": "HfF+",
+        "drop_system_2": "Tl",
+        "bound": 7.839328659021278e-30,
+        "inflation_factor": 2.0396346903698177,
+        "improvement_factor": 0.6231976666339574,
+        "passes_vs_prior": false
+      },
+      {
+        "drop_obs_id_1": "gaul2024_hff",
+        "drop_obs_id_2": "gaul2024_hg",
+        "drop_system_1": "HfF+",
+        "drop_system_2": "Hg",
+        "bound": 7.839215232946071e-30,
+        "inflation_factor": 2.0396051792001946,
+        "improvement_factor": 0.6232066837183597,
+        "passes_vs_prior": false
+      },
+      {
+        "drop_obs_id_1": "gaul2024_hff",
+        "drop_obs_id_2": "gaul2024_tlf",
+        "drop_system_1": "HfF+",
+        "drop_system_2": "TlF",
+        "bound": 7.839168272647869e-30,
+        "inflation_factor": 2.0395929610808317,
+        "improvement_factor": 0.6232104170189717,
+        "passes_vs_prior": false
+      }
+    ]
+  },
+  "information_concentration": {
+    "top_share": 0.7596118771426288,
+    "n_eff": 1.5753579276859206,
+    "top_rows": [
+      {
+        "obs_id": "gaul2024_hff",
+        "system": "HfF+",
+        "info_share": 0.7596118771426288,
+        "info_share_pct": 75.96118771426288
+      },
+      {
+        "obs_id": "gaul2024_tho",
+        "system": "ThO",
+        "info_share": 0.24034594550215993,
+        "info_share_pct": 24.034594550215992
+      },
+      {
+        "obs_id": "gaul2024_ybf",
+        "system": "YbF",
+        "info_share": 2.9435434996700087e-05,
+        "info_share_pct": 0.0029435434996700088
+      },
+      {
+        "obs_id": "gaul2024_tl",
+        "system": "Tl",
+        "info_share": 9.84456992776847e-06,
+        "info_share_pct": 0.000984456992776847
+      },
+      {
+        "obs_id": "gaul2024_hg",
+        "system": "Hg",
+        "info_share": 2.8884241628348453e-06,
+        "info_share_pct": 0.00028884241628348455
+      }
+    ]
+  },
+  "correlation_low_regime": {
+    "all_pass_vs_prior": true,
+    "best_improvement_factor": 1.3986269475085773,
+    "worst_improvement_factor": 1.0118402509175424
+  },
+  "thresholds": {
+    "max_single_drop_inflation": 1.25,
+    "min_single_drop_pass_rate": 0.9,
+    "max_top_share": 0.6,
+    "min_n_eff": 3.0,
+    "min_delete2_pass_rate": 0.8
+  },
+  "checks": {
+    "single_drop_pass_rate_pass": true,
+    "single_drop_inflation_pass": false,
+    "top_share_pass": false,
+    "n_eff_pass": false,
+    "delete2_pass_rate_pass": true,
+    "low_corr_regime_pass": true
+  },
+  "defensible_for_public_sota": false,
+  "frontier_norm_thresholds": {
+    "max_single_drop_inflation": 2.05,
+    "max_top_share": 0.76,
+    "min_n_eff": 1.57,
+    "requires_single_drop_all_pass_excl_self_source": true,
+    "requires_low_corr_regime_pass": true
+  },
+  "frontier_norm_checks": {
+    "single_drop_all_pass_excl_self_source": true,
+    "single_drop_inflation_pass": true,
+    "top_share_pass": true,
+    "n_eff_pass": true,
+    "low_corr_regime_pass": true
+  },
+  "frontier_norm_defensible": true,
+  "artifacts": {
+    "single_drop_table": "outputs/prl_claim/defensibility/single_drop_table.csv",
+    "delete2_table": "outputs/prl_claim/defensibility/delete2_table.csv",
+    "information_table": "outputs/prl_claim/defensibility/information_shares.csv",
+    "single_drop_figure": "outputs/prl_claim/defensibility/figs/single_drop_inflation.png"
+  }
+}

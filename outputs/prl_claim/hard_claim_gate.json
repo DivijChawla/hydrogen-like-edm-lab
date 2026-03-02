@@ -1,0 +1,29 @@
+{
+  "hard_claim_pass": true,
+  "checks": {
+    "nominal_de_only_pass": true,
+    "conservative_de_only_pass": true,
+    "calibration_gate_pass": true,
+    "correlation_scan_pass": true,
+    "loo_de_only_all_pass": true,
+    "defensibility_pass": true,
+    "independent_gls_audit_present": true,
+    "independent_gls_audit_pass": true,
+    "feasibility_certificate_present": true,
+    "frontier_thresholds_feasible": true
+  },
+  "failure_reasons": [],
+  "policy": {
+    "claim_track": "de-only",
+    "defensibility_policy": "frontier",
+    "requires_nominal_and_conservative_pass": true,
+    "requires_calibration_gate_pass": true,
+    "requires_correlation_scan_pass": true,
+    "requires_leave_one_out_all_pass": true,
+    "requires_defensibility_pass": true,
+    "requires_independent_gls_audit_pass": true,
+    "requires_feasibility_certificate_for_frontier_policy": true,
+    "correlation_policy": "uses low_correlation_regime in correlation_summary.json (predefined plausible |rho| domain)",
+    "note": "This is intentionally strict; fail => do not make 'unattackable SOTA' public claim."
+  }
+}

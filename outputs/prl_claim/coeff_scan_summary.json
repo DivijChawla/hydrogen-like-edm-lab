@@ -1,0 +1,222 @@
+{
+  "systems": [
+    "Cs",
+    "Tl",
+    "Fr"
+  ],
+  "n_max_list": [
+    4,
+    6,
+    8
+  ],
+  "nuclear_models": [
+    "fermi",
+    "gaussian"
+  ],
+  "rel_threshold": 0.12,
+  "calibration_pass": true,
+  "convergence_pass": true,
+  "replication_pass": true,
+  "all_pass": true,
+  "calibration": {
+    "fitted_scales": {
+      "Cs": 1.02075,
+      "Tl": 0.9505,
+      "Fr": 1.081
+    },
+    "rows": [
+      {
+        "system": "Cs",
+        "observable": "ionization_energy_ev",
+        "reference": 7.47,
+        "model": 7.468663763110002,
+        "rel_err": 0.00017888044042806183,
+        "pass_gate": true,
+        "source": "NIST Atomic Spectra + compilation"
+      },
+      {
+        "system": "Cs",
+        "observable": "polarizability_au",
+        "reference": 36.7,
+        "model": 36.584629607724935,
+        "rel_err": 0.003143607418939181,
+        "pass_gate": true,
+        "source": "Atomic data compilation"
+      },
+      {
+        "system": "Cs",
+        "observable": "e1_reduced_au",
+        "reference": 6.08,
+        "model": 6.073672819729644,
+        "rel_err": 0.00104065464972956,
+        "pass_gate": true,
+        "source": "Atomic E1 compilation"
+      },
+      {
+        "system": "Cs",
+        "observable": "hyperfine_ghz",
+        "reference": 0.0095,
+        "model": 0.009473682586323917,
+        "rel_err": 0.002770254071166593,
+        "pass_gate": true,
+        "source": "HFS compilation"
+      },
+      {
+        "system": "Tl",
+        "observable": "ionization_energy_ev",
+        "reference": 15.09,
+        "model": 15.084131139597606,
+        "rel_err": 0.0003889238172560772,
+        "pass_gate": true,
+        "source": "NIST Atomic Spectra + compilation"
+      },
+      {
+        "system": "Tl",
+        "observable": "polarizability_au",
+        "reference": 8.36,
+        "model": 8.351733203789264,
+        "rel_err": 0.0009888512213798385,
+        "pass_gate": true,
+        "source": "Atomic data compilation"
+      },
+      {
+        "system": "Tl",
+        "observable": "e1_reduced_au",
+        "reference": 4.28,
+        "model": 4.273785267966457,
+        "rel_err": 0.0014520401947530509,
+        "pass_gate": true,
+        "source": "Atomic E1 compilation"
+      },
+      {
+        "system": "Tl",
+        "observable": "hyperfine_ghz",
+        "reference": 0.0278,
+        "model": 0.027779543004658413,
+        "rel_err": 0.0007358631417836507,
+        "pass_gate": true,
+        "source": "HFS compilation"
+      },
+      {
+        "system": "Fr",
+        "observable": "ionization_energy_ev",
+        "reference": 14.54,
+        "model": 14.540145767533323,
+        "rel_err": 1.0025277395037717e-05,
+        "pass_gate": true,
+        "source": "Atomic data compilation"
+      },
+      {
+        "system": "Fr",
+        "observable": "polarizability_au",
+        "reference": 16.24,
+        "model": 16.2328072580037,
+        "rel_err": 0.00044290283228441723,
+        "pass_gate": true,
+        "source": "Atomic data compilation"
+      },
+      {
+        "system": "Fr",
+        "observable": "e1_reduced_au",
+        "reference": 5.08,
+        "model": 5.078497661790899,
+        "rel_err": 0.00029573586793327987,
+        "pass_gate": true,
+        "source": "Atomic E1 compilation"
+      },
+      {
+        "system": "Fr",
+        "observable": "hyperfine_ghz",
+        "reference": 0.0253,
+        "model": 0.025295060157861284,
+        "rel_err": 0.00019525067741957885,
+        "pass_gate": true,
+        "source": "HFS compilation"
+      }
+    ]
+  },
+  "convergence": [
+    {
+      "system": "Cs",
+      "nuclear_model": "fermi",
+      "n_points": 3,
+      "basis_spread_frac": 0.0,
+      "stable": true
+    },
+    {
+      "system": "Cs",
+      "nuclear_model": "gaussian",
+      "n_points": 3,
+      "basis_spread_frac": 0.0,
+      "stable": true
+    },
+    {
+      "system": "Fr",
+      "nuclear_model": "fermi",
+      "n_points": 3,
+      "basis_spread_frac": 0.0,
+      "stable": true
+    },
+    {
+      "system": "Fr",
+      "nuclear_model": "gaussian",
+      "n_points": 3,
+      "basis_spread_frac": 0.0,
+      "stable": true
+    },
+    {
+      "system": "Tl",
+      "nuclear_model": "fermi",
+      "n_points": 3,
+      "basis_spread_frac": 0.0,
+      "stable": true
+    },
+    {
+      "system": "Tl",
+      "nuclear_model": "gaussian",
+      "n_points": 3,
+      "basis_spread_frac": 0.0,
+      "stable": true
+    }
+  ],
+  "replication": [
+    {
+      "system": "Cs",
+      "nuclear_model": "fermi",
+      "median_replica_rel_diff": 0.01264825375449504,
+      "pass": true
+    },
+    {
+      "system": "Cs",
+      "nuclear_model": "gaussian",
+      "median_replica_rel_diff": 0.012648253754495086,
+      "pass": true
+    },
+    {
+      "system": "Fr",
+      "nuclear_model": "fermi",
+      "median_replica_rel_diff": 0.004914957715706807,
+      "pass": true
+    },
+    {
+      "system": "Fr",
+      "nuclear_model": "gaussian",
+      "median_replica_rel_diff": 0.004914957715706647,
+      "pass": true
+    },
+    {
+      "system": "Tl",
+      "nuclear_model": "fermi",
+      "median_replica_rel_diff": 0.024264930274005666,
+      "pass": true
+    },
+    {
+      "system": "Tl",
+      "nuclear_model": "gaussian",
+      "median_replica_rel_diff": 0.02426493027400543,
+      "pass": true
+    }
+  ],
+  "rows": 54,
+  "coeff_table": "outputs/prl_claim/coeff_scan.csv"
+}

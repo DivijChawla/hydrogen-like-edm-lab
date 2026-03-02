@@ -1,0 +1,11 @@
+{
+  "components": {
+    "basis_truncation": 0.0,
+    "correlation_truncation": 0.2863066794625715,
+    "fit_model": 0.02,
+    "nuclear_model": 0.18981800930352183,
+    "numerical_quadrature": 0.015
+  },
+  "dominant_component": "correlation_truncation",
+  "total_frac": 0.34442327354700575
+}

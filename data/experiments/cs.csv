@@ -1,0 +1,5 @@
+system,observable,value,stat_err,syst_err,corr_group,source
+Cs,ionization_energy_ev,7.47,0.10,0.12,cal_cs,NIST Atomic Spectra + compilation
+Cs,polarizability_au,36.70,1.20,1.50,cal_cs,Atomic data compilation
+Cs,e1_reduced_au,6.08,0.09,0.08,cal_cs,Atomic E1 compilation
+Cs,hyperfine_ghz,0.0095,0.0002,0.0003,cal_cs,HFS compilation

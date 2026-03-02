@@ -1,0 +1,4 @@
+obs_id,system,observable,value,stat_err,syst_err,corr_group,source,k_de_lit,k_cs_lit,sigma_d,source_doi,source_table
+acme1_tho,ThO,edm_proxy,0.0,5.289204980429655e-29,0.0,direct_indep,"Baron et al., Science 343 (2014) 269-272",1.0,0.0,5.289204980429655e-29,10.1126/science.1248213,"reported bound converted to sigma"
+acme2_tho,ThO,edm_proxy,0.0,6.687661125829558e-30,0.0,direct_indep,"Andreev et al., Nature 562 (2018) 355-360",1.0,0.0,6.687661125829558e-30,10.1038/s41586-018-0599-8,"reported bound converted to sigma"
+hff_jila,HfF+,edm_proxy,0.0,2.492623691263379e-30,0.0,direct_indep,"Roussy et al., Science 381 (2023) 46-50",1.0,0.0,2.492623691263379e-30,10.1126/science.adg4084,"reported bound converted to sigma"

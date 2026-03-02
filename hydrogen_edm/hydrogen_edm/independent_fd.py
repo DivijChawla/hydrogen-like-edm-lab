@@ -9,6 +9,8 @@ from scipy.linalg import eigh_tridiagonal
 
 from .angular import cos_theta_matrix_element
 
+_TRAPEZOID = getattr(np, "trapezoid", np.trapz)
+
 
 @dataclass(frozen=True)
 class FDRadialSpectrum:
@@ -84,7 +86,7 @@ def radial_dipole_element(
 
     if spec_a.r.shape != spec_b.r.shape or not np.allclose(spec_a.r, spec_b.r):
         raise ValueError("Spectra must share the same radial grid")
-    return float(np.trapezoid(spec_a.u[:, idx_a] * spec_b.u[:, idx_b] * spec_a.r, spec_a.r))
+    return float(_TRAPEZOID(spec_a.u[:, idx_a] * spec_b.u[:, idx_b] * spec_a.r, spec_a.r))
 
 
 def z_element_from_fd(

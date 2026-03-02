@@ -1,0 +1,5 @@
+parameter,bound,ci_level,fit_mode,source,source_doi,note
+C_S,9.1e-09,0.95,joint,"Gaul, Berger et al. JHEP 08 (2024) 100, Table 4",10.1007/JHEP08(2024)100,"Global fit using former EDM experiments"
+d_e,4.2e-29,0.95,joint,"Gaul, Berger et al. JHEP 08 (2024) 100, Table 4",10.1007/JHEP08(2024)100,"Global fit using former EDM experiments"
+d_e,4.1e-30,0.90,de-only,"Roussy et al., Science 381 (2023) 46-50",10.1126/science.adg4084,"Direct eEDM bound from trapped HfF+ molecular ions"
+d_e,1.1e-29,0.90,de-only,"Andreev et al., Nature 562 (2018) 355-360",10.1038/s41586-018-0599-8,"Direct eEDM bound from ThO (ACME II)"

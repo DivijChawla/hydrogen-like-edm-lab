@@ -1,0 +1,3 @@
+source,obs_id,status,prior_bound,legacy_bound,rel_error,pass
+"Roussy et al., Science 381 (2023) 46-50",hff_jila,ok,4.1e-30,4.1000011191997364e-30,2.7297554538582736e-07,True
+"Andreev et al., Nature 562 (2018) 355-360",acme2_tho,ok,1.1e-29,1.1000223658643116e-29,2.033260391969645e-05,True

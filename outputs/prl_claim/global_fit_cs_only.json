@@ -1,0 +1,42 @@
+{
+  "config": {
+    "blind": false,
+    "blind_tag": null,
+    "coeff_table": "outputs/prl_claim/coeff_scan.csv",
+    "covariance_table": "data/literature/gaul_berger_2024_covariance.csv",
+    "experiment_pattern": "data/literature/gaul_berger_2024_former_experiments.csv",
+    "fit_mode": "cs-only",
+    "n_max": 8,
+    "nuclear_model": "fermi"
+  },
+  "fit": {
+    "c_s_bound": 8.712810052063379e-10,
+    "c_s_hat": 0.0,
+    "c_s_sigma": 4.4453929361911307e-10,
+    "chi2": 0.0,
+    "chi2_ndof": 0.0,
+    "ci_level": 0.95,
+    "cov_csd": 0.0,
+    "d_e_bound": 0.0,
+    "d_e_hat": 0.0,
+    "d_e_sigma": 0.0,
+    "fit_mode": "cs-only",
+    "ndof": 10
+  },
+  "rows_used": 11,
+  "rows_with_literature_coeff": 11,
+  "rows_with_model_coeff": 0,
+  "systems_used": [
+    "Cs",
+    "HfF+",
+    "Hg",
+    "PbO",
+    "Ra",
+    "ThO",
+    "Tl",
+    "TlF",
+    "Xe",
+    "Yb",
+    "YbF"
+  ]
+}

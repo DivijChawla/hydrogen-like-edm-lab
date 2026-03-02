@@ -1,0 +1,30 @@
+{
+  "fit_mode": "de-only",
+  "baseline_bound": 3.843496433961851e-30,
+  "baseline_improvement_factor": 1.2710955798241443,
+  "num_experiments": 11,
+  "num_drops_that_fail_prior": 1,
+  "top_influential_drops": [
+    {
+      "obs_id": "gaul2024_hff",
+      "system": "HfF+",
+      "delta_bound_pct": 103.95929255528242,
+      "passes_vs_prior": false
+    },
+    {
+      "obs_id": "gaul2024_tho",
+      "system": "ThO",
+      "delta_bound_pct": 14.733982871582803,
+      "passes_vs_prior": true
+    },
+    {
+      "obs_id": "gaul2024_ybf",
+      "system": "YbF",
+      "delta_bound_pct": 0.0014718042423132241,
+      "passes_vs_prior": true
+    }
+  ],
+  "sensitivity_csv": "outputs/prl_claim/sensitivity/sensitivity_table_de_only.csv",
+  "matrix_figure": "outputs/prl_claim/sensitivity/figs/sensitivity_matrix_de_only.png",
+  "bar_figure": "outputs/prl_claim/sensitivity/figs/sensitivity_bar_de_only.png"
+}

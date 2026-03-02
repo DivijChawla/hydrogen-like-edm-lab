@@ -1,4 +1,4 @@
-"""Dirac-basis scaffolding |n kappa m_j| for pilot relativistic workflows."""
+"""Dirac-basis scaffolding |n kappa m_j| for one-electron relativistic workflows."""
 
 from __future__ import annotations
 
@@ -46,8 +46,8 @@ def build_dirac_basis(
 ) -> DiracBasis:
     """Generate a bound-state Dirac index set with principal cutoff n<=n_max.
 
-    The radial solver in this repository is approximate; this basis is for pilot
-    relativistic selection rules and matrix workflows.
+    This basis targets one-electron Dirac-Coulomb matrix workflows with principal
+    cutoff n <= n_max.
     """
 
     states: list[DiracState] = []
