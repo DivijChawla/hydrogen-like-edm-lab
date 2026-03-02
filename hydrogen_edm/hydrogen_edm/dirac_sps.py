@@ -17,7 +17,7 @@ from .solver import adiabatic_index, diagonalize, induced_dipole_from_mixing
 _RADIAL_PTS_OUT = 1800
 _RADIAL_PTS_IN = 2200
 _INTEGRAL_PTS = 2600
-_TRAPEZOID = getattr(np, "trapezoid", np.trapz)
+_TRAPEZOID = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 def dirac_binding_energy_au(n: int, kappa: int, z_nuc: float) -> float:

@@ -15,7 +15,7 @@ import numpy as np
 from .constants import FINE_STRUCTURE_ALPHA
 from .radial import gaussian_nuclear_profile
 
-_TRAPEZOID = getattr(np, "trapezoid", np.trapz)
+_TRAPEZOID = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 @dataclass(frozen=True)

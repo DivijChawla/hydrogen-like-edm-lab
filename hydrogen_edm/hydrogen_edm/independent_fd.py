@@ -9,7 +9,7 @@ from scipy.linalg import eigh_tridiagonal
 
 from .angular import cos_theta_matrix_element
 
-_TRAPEZOID = getattr(np, "trapezoid", np.trapz)
+_TRAPEZOID = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 
 @dataclass(frozen=True)

@@ -13,7 +13,7 @@ from hydrogen_edm.cpv_operators import (
 def _norm_check(rho_fn):
     r = np.geomspace(1e-7, 4.0, 6000)
     rho = rho_fn(r)
-    trap = getattr(np, "trapezoid", np.trapz)
+    trap = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
     return float(4.0 * np.pi * trap((r * r) * rho, r))
 
 
